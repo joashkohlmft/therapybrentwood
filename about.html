@@ -76,10 +76,11 @@
   },
   "sameAs": [
     "https://www.psychologytoday.com/us/therapists/joash-koh-nashville-tn/748939",
-    "https://directory.iceeft.com/therapist-profile/joash_koh_10323/",
+    "https://directory.iceeft.com/therapist-profile/10323/?therapist_name=joash+koh",
+    "https://www.therapyden.com/therapist/joash-koh-nashville-tn",
     "https://www.therapistlocator.net",
     "https://www.linkedin.com/in/joash-koh-lmft-certified-eft-therapist-3763b35/",
-    "https://www.asianmhc.org/",
+    "https://www.asianmhc.org/therapist/joashkohlmft/",
     "https://wayfindercounselingknox.com/staff-member/joash-koh/"
   ],
   "memberOf": [
@@ -300,6 +301,40 @@ nav { background: rgba(250,248,244,0.92); }
   .faq-section { padding: 4rem 2rem; }
   .cta-section { padding: 4rem 2rem; }
 }
+  /* Find me elsewhere: profile list (About page only) */
+  .elsewhere-section { background: #fff; padding: 5.5rem 5rem; border-bottom: 1px solid var(--border); }
+  .elsewhere-inner { max-width: 1100px; margin: 0 auto; }
+  .elsewhere-list { list-style: none; margin: 2.25rem 0 0; padding: 0; max-width: 960px; border-top: 1px solid var(--border); }
+  .elsewhere-list li { margin: 0; padding: 0; border-bottom: 1px solid var(--border); }
+  .elsewhere-list li.reveal:nth-child(2) { transition-delay: 0.08s; }
+  .elsewhere-list li.reveal:nth-child(3) { transition-delay: 0.16s; }
+  .elsewhere-list li.reveal:nth-child(4) { transition-delay: 0.24s; }
+  .elsewhere-list li.reveal:nth-child(5) { transition-delay: 0.32s; }
+  .elsewhere-item { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0.75rem; text-decoration: none; color: var(--text); transition: background 0.2s; }
+  .elsewhere-item:hover, .elsewhere-item:focus-visible { background: var(--warm-light); }
+  .elsewhere-item:focus-visible { outline: 2px solid var(--warm); outline-offset: -2px; }
+  .elsewhere-logo { width: 60px; height: 60px; flex: none; border-radius: 14px; background: #fff; border: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; transition: border-color 0.25s, box-shadow 0.25s; }
+  .elsewhere-logo img { width: 100%; height: 100%; display: block; object-fit: contain; padding: 7px; }
+  .elsewhere-logo-bleed img { padding: 0; object-fit: cover; }
+  .elsewhere-logo-wide img { padding: 6px 4px; }
+  .elsewhere-item:hover .elsewhere-logo, .elsewhere-item:focus-visible .elsewhere-logo { border-color: var(--warm); box-shadow: 0 2px 8px rgba(61,92,80,0.14); }
+  .elsewhere-body { display: flex; flex-wrap: wrap; column-gap: 0.75rem; row-gap: 0.15rem; align-items: baseline; min-width: 0; }
+  .elsewhere-name { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+  .elsewhere-tag { background: var(--sage-light); padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage-dark); }
+  .elsewhere-note { flex-basis: 100%; font-size: 0.84rem; color: var(--text-muted); line-height: 1.45; }
+  .elsewhere-domain { font-size: 0.78rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 0.3rem; transition: color 0.2s; }
+  .elsewhere-arrow { display: inline-block; transition: transform 0.2s; }
+  .elsewhere-item:hover .elsewhere-domain, .elsewhere-item:focus-visible .elsewhere-domain { color: var(--sage-dark); }
+  .elsewhere-item:hover .elsewhere-arrow, .elsewhere-item:focus-visible .elsewhere-arrow { transform: translate(2px, -2px); }
+  @media (max-width: 900px) { .elsewhere-section { padding: 4rem 2rem; } }
+  @media (max-width: 768px) { .elsewhere-section { padding: 2.5rem 1.25rem; } }
+  @media (max-width: 640px) {
+    .elsewhere-item { grid-template-columns: auto 1fr; }
+    .elsewhere-domain { grid-column: 2; }
+    .elsewhere-tag { order: -1; flex-basis: 100%; background: none; padding: 0; }
+    .elsewhere-name { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .elsewhere-logo, .elsewhere-arrow, .elsewhere-domain, .elsewhere-item { transition: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -323,10 +358,11 @@ nav { background: rgba(250,248,244,0.92); }
     ],
     "sameAs": [
       "https://www.psychologytoday.com/us/therapists/joash-koh-nashville-tn/748939",
-      "https://directory.iceeft.com/therapist-profile/joash_koh_10323/",
+      "https://directory.iceeft.com/therapist-profile/10323/?therapist_name=joash+koh",
+      "https://www.therapyden.com/therapist/joash-koh-nashville-tn",
       "https://www.therapistlocator.net",
       "https://www.linkedin.com/in/joash-koh-lmft-certified-eft-therapist-3763b35/",
-      "https://www.asianmhc.org/",
+      "https://www.asianmhc.org/therapist/joashkohlmft/",
       "https://wayfindercounselingknox.com/staff-member/joash-koh/"
     ]
   },
@@ -716,6 +752,72 @@ nav { background: rgba(250,248,244,0.92); }
   </div>
 </section>
 
+<!-- FIND ME ELSEWHERE -->
+<section class="elsewhere-section" aria-labelledby="elsewhere-h">
+  <div class="elsewhere-inner">
+    <p class="section-label">Verify at the source</p>
+    <h2 class="reveal" id="elsewhere-h">Find me elsewhere</h2>
+    <p class="prose">You can check my certification and license at the source. Each profile opens in a new tab.</p>
+    <ul class="elsewhere-list">
+      <li class="reveal">
+        <a class="elsewhere-item" href="https://directory.iceeft.com/therapist-profile/10323/?therapist_name=joash+koh" target="_blank" rel="me noopener">
+          <span class="elsewhere-logo elsewhere-logo-wide"><img src="images/iceeft-logo.png" alt="" width="60" height="60" loading="lazy"></span>
+          <span class="elsewhere-body">
+            <span class="elsewhere-name">International Centre for Excellence in Emotionally Focused Therapy</span>
+            <span class="elsewhere-tag">Certification</span>
+            <span class="elsewhere-note">EFCT, EFIT and EFFT certified</span>
+          </span>
+          <span class="elsewhere-domain">directory.iceeft.com <span class="elsewhere-arrow" aria-hidden="true">&#8599;</span></span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a class="elsewhere-item" href="https://www.psychologytoday.com/us/therapists/joash-koh-nashville-tn/748939" target="_blank" rel="me noopener">
+          <span class="elsewhere-logo elsewhere-logo-bleed"><img src="images/psychology-today-logo-512x512.png" alt="" width="60" height="60" loading="lazy"></span>
+          <span class="elsewhere-body">
+            <span class="elsewhere-name">Psychology Today</span>
+            <span class="elsewhere-tag">License and profile</span>
+            <span class="elsewhere-note">Licensed therapist profile</span>
+          </span>
+          <span class="elsewhere-domain">psychologytoday.com <span class="elsewhere-arrow" aria-hidden="true">&#8599;</span></span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a class="elsewhere-item" href="https://www.therapyden.com/therapist/joash-koh-nashville-tn" target="_blank" rel="me noopener">
+          <span class="elsewhere-logo"><img src="images/therapyden.png" alt="" width="60" height="60" loading="lazy"></span>
+          <span class="elsewhere-body">
+            <span class="elsewhere-name">Therapy Den</span>
+            <span class="elsewhere-tag">Practice directory</span>
+            <span class="elsewhere-note">Practice profile and contact</span>
+          </span>
+          <span class="elsewhere-domain">therapyden.com <span class="elsewhere-arrow" aria-hidden="true">&#8599;</span></span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a class="elsewhere-item" href="https://www.linkedin.com/in/joash-koh-lmft-certified-eft-therapist-3763b35/" target="_blank" rel="me noopener">
+          <span class="elsewhere-logo elsewhere-logo-bleed"><img src="images/linkedin.png" alt="" width="60" height="60" loading="lazy"></span>
+          <span class="elsewhere-body">
+            <span class="elsewhere-name">LinkedIn</span>
+            <span class="elsewhere-tag">Professional</span>
+            <span class="elsewhere-note">Professional background</span>
+          </span>
+          <span class="elsewhere-domain">linkedin.com <span class="elsewhere-arrow" aria-hidden="true">&#8599;</span></span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a class="elsewhere-item" href="https://www.asianmhc.org/therapist/joashkohlmft/" target="_blank" rel="me noopener">
+          <span class="elsewhere-logo"><img src="images/amhc.jpeg" alt="" width="60" height="60" loading="lazy"></span>
+          <span class="elsewhere-body">
+            <span class="elsewhere-name">Asian Mental Health Collective</span>
+            <span class="elsewhere-tag">Community</span>
+            <span class="elsewhere-note">Community directory listing</span>
+          </span>
+          <span class="elsewhere-domain">asianmhc.org <span class="elsewhere-arrow" aria-hidden="true">&#8599;</span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <!-- APPROACH IN PRACTICE -->
 <div class="content-section">
   <p class="section-label">How I work</p>
@@ -902,6 +1004,16 @@ nav { background: rgba(250,248,244,0.92); }
     <li><a href="faq">FAQ</a></li>
     <li><a href="contact">Contact</a></li>
   </ul>
+  <div class="footer-profiles" role="navigation" aria-label="Find me elsewhere">
+    <span class="footer-profiles-label">Find me elsewhere</span>
+    <ul class="footer-profiles-list">
+      <li><a href="https://directory.iceeft.com/therapist-profile/10323/?therapist_name=joash+koh" target="_blank" rel="me noopener"><span class="footer-profiles-name">ICEEFT Directory</span><span class="footer-profiles-note">EFT certification</span></a></li>
+      <li><a href="https://www.psychologytoday.com/us/therapists/joash-koh-nashville-tn/748939" target="_blank" rel="me noopener"><span class="footer-profiles-name">Psychology Today</span><span class="footer-profiles-note">Licensed therapist profile</span></a></li>
+      <li><a href="https://www.therapyden.com/therapist/joash-koh-nashville-tn" target="_blank" rel="me noopener"><span class="footer-profiles-name">Therapy Den</span><span class="footer-profiles-note">Practice profile</span></a></li>
+      <li><a href="https://www.linkedin.com/in/joash-koh-lmft-certified-eft-therapist-3763b35/" target="_blank" rel="me noopener"><span class="footer-profiles-name">LinkedIn</span><span class="footer-profiles-note">Professional background</span></a></li>
+      <li><a href="https://www.asianmhc.org/therapist/joashkohlmft/" target="_blank" rel="me noopener"><span class="footer-profiles-name">Asian Mental Health Collective</span><span class="footer-profiles-note">Community directory</span></a></li>
+    </ul>
+  </div>
   <p class="footer-copy">&copy; 2026 Joash Koh, LMFT &middot; License #1970 &middot; Tennessee &middot; <a href="contact" style="color:rgba(255,255,255,0.4);text-decoration:none;">Book a Consultation</a></p>
 </footer>
 

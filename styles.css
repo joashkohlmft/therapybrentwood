@@ -567,6 +567,22 @@
   }
 
 
+/* ── FOOTER PROFILES ROW ("Find me elsewhere") ───────────────────────── */
+.footer-profiles { flex: 0 0 100%; width: 100%; box-sizing: border-box; text-align: center; margin-top: 0.25rem; }
+.footer-profiles-label { display: block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 0.9rem; }
+.footer-profiles-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.25rem; }
+.footer-profiles-list li { margin: 0; padding: 0; }
+.footer-profiles-list a { display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem; text-decoration: none; padding: 0.2rem 0.1rem; border-bottom: 1px solid transparent; transition: border-color 0.2s, transform 0.2s; }
+.footer-profiles-name { font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.85); transition: color 0.2s; }
+.footer-profiles-note { font-size: 0.72rem; letter-spacing: 0.02em; color: rgba(255,255,255,0.6); }
+.footer-profiles-list a:hover, .footer-profiles-list a:focus-visible { border-bottom-color: var(--warm); transform: translateY(-1px); }
+.footer-profiles-list a:hover .footer-profiles-name, .footer-profiles-list a:focus-visible .footer-profiles-name { color: #fff; }
+.footer-profiles-list a:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .footer-profiles-list a, .footer-profiles-name { transition: none; }
+  .footer-profiles-list a:hover, .footer-profiles-list a:focus-visible { transform: none; }
+}
+
   /* ── MOBILE LAYOUT CRITICAL FIXES + OVERLAY NAV ─────────────────── */
 @media (max-width: 768px) {
     .top-banner {
