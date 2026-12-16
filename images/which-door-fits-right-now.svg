@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="720" height="480" viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Which door fits right now? Ask each of you the same question: can each of you say, I am willing to try, even if I am discouraged? If both of you can, the couples therapy door fits: both partners are willing to work on the relationship, in weekly sessions with no set end date. If one of you cannot, or not yet, the discernment counseling door fits: one or both partners are unsure about staying, in one to five sessions aimed at clarity and space. Discernment ends with three paths. Path 1: keep things as they are for now, with the door left open. Path 2: separate or divorce, with care. Path 3: six months of couples therapy, which needs both partners." font-family="'DM Sans',sans-serif">
+  <defs>
+    <marker id="wdAh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8a98c"/></marker>
+  </defs>
+  <rect width="720" height="480" fill="#faf8f4"/>
+  <text x="360" y="36" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="3.2" fill="#a9803f">THE SORTING QUESTION</text>
+  <text x="360" y="72" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="30" font-weight="600" fill="#3d5c50">Which Door Fits Right Now?</text>
+  <text x="360" y="96" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-style="italic" font-size="15" fill="#9a9490">ask each of you the same question</text>
+  <rect x="120" y="114" width="480" height="62" rx="12" fill="#ffffff" stroke="#d8c7a8" stroke-width="1.5"/>
+  <text text-anchor="middle" font-family="'Cormorant Garamond',serif" font-style="italic" font-size="19" fill="#3d5c50"><tspan x="360" y="141">Can each of you say, &#8220;I am willing to try,</tspan><tspan x="360" y="164">even if I am discouraged&#8221;?</tspan></text>
+  <path d="M145,178 L145,222" fill="none" stroke="#b8a98c" stroke-width="1.6" marker-end="url(#wdAh)"/>
+  <text x="156" y="205" font-size="12" font-style="italic" fill="#8a857c">Both of us can</text>
+  <path d="M480,178 L480,222" fill="none" stroke="#b8a98c" stroke-width="1.6" marker-end="url(#wdAh)"/>
+  <text x="491" y="205" font-size="12" font-style="italic" fill="#8a857c">One of us cannot, or not yet</text>
+  <path d="M40,440 L40,268 Q40,228 80,228 L210,228 Q250,228 250,268 L250,440 Z" fill="#eaf2ee" stroke="#7a9e8e" stroke-width="1.6"/>
+  <circle cx="232" cy="300" r="5" fill="#7a9e8e"/>
+  <text x="145" y="276" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="23" font-weight="600" fill="#3d5c50">Couples Therapy</text>
+  <text text-anchor="middle" font-size="12.5" fill="#5a544c"><tspan x="145" y="306">Both of you are willing to</tspan><tspan x="145" y="324">work on the relationship,</tspan><tspan x="145" y="342">even if you are discouraged.</tspan></text>
+  <text text-anchor="middle" font-size="12" font-style="italic" fill="#8a857c"><tspan x="145" y="390">Weekly sessions,</tspan><tspan x="145" y="407">no set end date.</tspan></text>
+  <path d="M280,440 L280,268 Q280,228 320,228 L640,228 Q680,228 680,268 L680,440 Z" fill="#f7f0e6" stroke="#d8c7a8" stroke-width="1.6"/>
+  <circle cx="662" cy="300" r="5" fill="#c9a87c"/>
+  <text x="480" y="276" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="23" font-weight="600" fill="#8a6a2f">Discernment Counseling</text>
+  <text text-anchor="middle" font-size="12.5" fill="#5a544c"><tspan x="480" y="302">One or both of you are unsure about staying.</tspan><tspan x="480" y="320">One to five sessions. The aim is clarity and space.</tspan></text>
+  <text x="480" y="350" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="2.4" fill="#a9803f">THREE PATHS AT THE END</text>
+  <rect x="300" y="362" width="112" height="68" rx="9" fill="#ffffff" stroke="#d8c7a8" stroke-width="1.2"/>
+  <text x="356" y="379" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.2" fill="#a9803f">PATH 1</text>
+  <text text-anchor="middle" font-size="11" fill="#5a544c"><tspan x="356" y="394">Stay as things</tspan><tspan x="356" y="407">are for now.</tspan><tspan x="356" y="420">Door stays open.</tspan></text>
+  <rect x="424" y="362" width="112" height="68" rx="9" fill="#ffffff" stroke="#d8c7a8" stroke-width="1.2"/>
+  <text x="480" y="379" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.2" fill="#a9803f">PATH 2</text>
+  <text text-anchor="middle" font-size="11" fill="#5a544c"><tspan x="480" y="394">Separate or</tspan><tspan x="480" y="407">divorce, with</tspan><tspan x="480" y="420">care.</tspan></text>
+  <rect x="548" y="362" width="112" height="68" rx="9" fill="#eaf2ee" stroke="#7a9e8e" stroke-width="1.2"/>
+  <text x="604" y="379" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.2" fill="#3d5c50">PATH 3</text>
+  <text text-anchor="middle" font-size="11" fill="#3d5c50"><tspan x="604" y="394">Six months of</tspan><tspan x="604" y="407">couples therapy.</tspan><tspan x="604" y="420">Needs both.</tspan></text>
+  <text x="704" y="468" text-anchor="end" font-size="8" fill="#c4bcae" letter-spacing="0.3">&#169; Joash Koh, LMFT</text>
+</svg>
