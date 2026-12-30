@@ -113,7 +113,8 @@
   .rq-emailbox { background: var(--cream); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-top: 0.5rem; }
   .rq-emailbox p.lead { font-size: 0.95rem; color: var(--text); line-height: 1.6; margin: 0 0 1rem; }
   .rq-emailbox label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text); margin-bottom: 0.35rem; }
-  .rq-emailbox input { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.93rem; margin-bottom: 0.85rem; outline: none; }
+  .rq-emailbox input { width: 100%; box-sizing: border-box; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.93rem; margin-bottom: 0.85rem; outline: none; }
+  .rq-emailbox select { width:100%; box-sizing:border-box; padding:0.8rem 1rem; border:1px solid var(--border); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.93rem; color:var(--text); background:#fff; margin-bottom:0.85rem; }
   .rq-emailbox input:focus { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(122,158,142,0.15); }
   .rq-emailerr { display: none; color: #c0392b; font-size: 0.82rem; margin-bottom: 0.6rem; }
   .rq-emailerr.visible { display: block; }
@@ -344,21 +345,36 @@
       <div class="rq-emailbox" id="rqEmailBox">
         <p class="lead"><strong>Your full results will be sent to your email.</strong> Enter your details and I'll email you your personalized breakdown, what this looks like step by step, what to expect, and how to prepare, and unlock it here right away.</p>
         <form id="rqEmailForm" novalidate>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
-            <div>
-              <label for="rqFirst">First name</label>
-              <input type="text" id="rqFirst" placeholder="First name" autocomplete="given-name" />
-            </div>
-            <div>
-              <label for="rqLast">Last name</label>
-              <input type="text" id="rqLast" placeholder="Last name" autocomplete="family-name" />
-            </div>
-          </div>
-          <label for="rqEmail">Email address</label>
+          <label for="rqName">Your name <span style="color:var(--warm)">*</span></label>
+          <input type="text" id="rqName" placeholder="First and last name" autocomplete="name" />
+          <label for="rqEmail">Email address <span style="color:var(--warm)">*</span></label>
           <input type="email" id="rqEmail" placeholder="you@email.com" autocomplete="email" />
-          <label for="rqPhone">Contact number</label>
+          <label for="rqPhone">Phone number <span style="color:var(--warm)">*</span></label>
           <input type="tel" id="rqPhone" placeholder="+1 (000) 000-0000" autocomplete="tel" />
-          <p class="rq-emailerr" id="rqEmailErr">Please enter your first and last name, a valid email, and a contact number.</p>
+          <label for="location">Where are you located? <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+          <select id="location" name="location">
+            <option value="" disabled selected>Select your location</option>
+            <option value="Tennessee, USA">Tennessee, USA</option>
+            <option value="Malaysia">Malaysia</option>
+            <option value="Other">Other</option>
+          </select>
+          <label for="heardAbout">How did you hear about me? <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+          <select id="heardAbout" name="heardAbout">
+            <option value="" disabled selected>Select one</option>
+            <option value="Google Search">Google search</option>
+            <option value="ChatGPT or AI assistant">ChatGPT or another AI assistant</option>
+            <option value="Psychology Today">Psychology Today</option>
+            <option value="Zencare">Zencare</option>
+            <option value="GoodTherapy">GoodTherapy</option>
+            <option value="TherapyDen">TherapyDen</option>
+            <option value="ICEEFT Directory">ICEEFT therapist directory</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Referral from therapist">Referral from a therapist</option>
+            <option value="Friend or family">Friend or family recommendation</option>
+            <option value="Social media">Social media</option>
+            <option value="Other">Other</option>
+          </select>
+          <p class="rq-emailerr" id="rqEmailErr">Please enter your name, a valid email, and a phone number.</p>
           <button type="submit" class="rq-btn rq-btn-warm" id="rqEmailBtn" style="width:100%;">Email me my results</button>
         </form>
       </div>
@@ -578,33 +594,34 @@
 
   document.getElementById("rqEmailForm").addEventListener("submit", function(e){
     e.preventDefault();
-    var first = document.getElementById("rqFirst");
-    var last = document.getElementById("rqLast");
+    var nameEl = document.getElementById("rqName");
     var email = document.getElementById("rqEmail");
     var phone = document.getElementById("rqPhone");
     var err = document.getElementById("rqEmailErr");
-    var vFirst = first.value.trim().length > 0;
-    var vLast = last.value.trim().length > 0;
+    var vName = nameEl.value.trim().length > 0;
+    var vPhone = phone.value.replace(/\D/g,'').length >= 7;
     var vEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
-    var vPhone = phone.value.trim().length > 0;
-    if (!vFirst || !vLast || !vEmail || !vPhone){ err.classList.add("visible"); return; }
+    if (!vName || !vEmail || !vPhone){ err.classList.add("visible"); return; }
     err.classList.remove("visible");
     var btn = document.getElementById("rqEmailBtn");
     btn.disabled = true; btn.textContent = "Sending...";
 
-    var fullName = first.value.trim() + " " + last.value.trim();
+    var fullName = nameEl.value.trim();
+    var parts = fullName.split(/\s+/);
     var labels = { weekly:"Weekly couples therapy", intensive:"Couples intensive", talk:"Consultation" };
     fetch(FORMSPREE, {
       method:"POST",
       headers:{ "Content-Type":"application/json", "Accept":"application/json" },
       body: JSON.stringify({
-        firstName: first.value.trim(),
-        lastName: last.value.trim(),
+        firstName: parts[0],
+        lastName: parts.slice(1).join(" "),
         name: fullName,
         email: email.value.trim(),
         phone: phone.value.trim(),
         source: "Readiness Quiz",
         quizResult: labels[state.outcome] || state.outcome,
+        location: document.getElementById('location').value || 'Not specified',
+        heardAbout: document.getElementById('heardAbout').value || 'Not specified',
         _subject: "New readiness-quiz lead (" + (labels[state.outcome] || state.outcome) + ") from " + fullName,
         _replyto: email.value.trim()
       })
@@ -997,6 +1014,7 @@
 .hm-form{display:flex;flex-direction:column;gap:0.6rem;}
 .hm-form input{width:100%;box-sizing:border-box;padding:0.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--text,#2d2d2a);background:#fff;border:1px solid var(--border,#e5e0d8);border-radius:10px;outline:none;transition:border-color 0.2s;}
 .hm-form input:focus{border-color:var(--sage,#7a9b8b);}
+.hm-form select{width:100%;box-sizing:border-box;padding:0.8rem 0.7rem;font-family:'DM Sans',sans-serif;font-size:16px;color:var(--text,#2d2d2a);background:#fff;border:1px solid var(--border,#e5e0d8);border-radius:10px;}
 .hm-submit{background:var(--sage-dark,#3d5c50);color:#fff;border:none;border-radius:100px;padding:0.85rem 1.5rem;font-family:'DM Sans',sans-serif;font-size:0.98rem;font-weight:500;cursor:pointer;margin-top:0.2rem;transition:background 0.2s;}
 .hm-submit:hover{background:var(--sage,#7a9b8b);}
 .hm-submit:disabled{opacity:0.7;cursor:default;}
@@ -1017,6 +1035,21 @@
       <input type="hidden" name="source" value="handout-lead-magnet">
       <input type="text" name="name" placeholder="First name" autocomplete="given-name" required>
       <input type="email" name="email" placeholder="Email address" autocomplete="email" required>
+      <select id="hm-heard" name="heardAbout" aria-label="How did you hear about me? (optional)">
+        <option value="" disabled selected>How did you hear about me?</option>
+        <option value="Google Search">Google search</option>
+        <option value="ChatGPT or AI assistant">ChatGPT or another AI assistant</option>
+        <option value="Psychology Today">Psychology Today</option>
+        <option value="Zencare">Zencare</option>
+        <option value="GoodTherapy">GoodTherapy</option>
+        <option value="TherapyDen">TherapyDen</option>
+        <option value="ICEEFT Directory">ICEEFT therapist directory</option>
+        <option value="LinkedIn">LinkedIn</option>
+        <option value="Referral from therapist">Referral from a therapist</option>
+        <option value="Friend or family">Friend or family recommendation</option>
+        <option value="Social media">Social media</option>
+        <option value="Other">Other</option>
+      </select>
       <button type="submit" class="hm-submit">Download the guide &darr;</button>
     </form>
     <p class="hm-done" hidden>Thank you. Your download is starting.</p>

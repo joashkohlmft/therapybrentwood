@@ -464,28 +464,11 @@
       </div>
 
       <div class="form-group">
-        <label for="phone">Phone number <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+        <label for="phone">Phone number <span>*</span></label>
         <input type="tel" id="phone" name="phone" placeholder="+1 (000) 000-0000" autocomplete="tel" />
+        <p class="field-error" id="phoneError">Please enter a phone number.</p>
       </div>
 
-      <div class="form-group">
-        <label for="service">What brings you in? <span>*</span></label>
-        <select id="service" name="service">
-          <option value="" disabled selected>Select the best description</option>
-          <option value="Couples Therapy">Couples therapy / marriage counseling</option>
-          <option value="Couples Intensive">Couples therapy intensive (2 to 4 focused days)</option>
-          <option value="Premarital Counseling">Premarital counseling</option>
-          <option value="Infidelity Recovery">Infidelity recovery</option>
-          <option value="Sex & Intimacy Therapy">Sex &amp; intimacy therapy</option>
-          <option value="Trauma Therapy">Trauma therapy</option>
-          <option value="Family Therapy">Family therapy</option>
-          <option value="Individual Therapy">Individual therapy</option>
-          <option value="Discernment Counseling">Discernment counseling (considering separation)</option>
-          <option value="EFT Supervision/Consultation">EFT supervision or consultation (for therapists)</option>
-          <option value="Other">Other / Not sure yet</option>
-        </select>
-        <p class="field-error" id="serviceError">Please select an option.</p>
-      </div>
 
       <div class="form-group">
         <label for="location">Where are you located? <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
@@ -510,13 +493,16 @@
         <select id="heardAbout" name="heardAbout">
           <option value="" disabled selected>Select one</option>
           <option value="Google Search">Google search</option>
+          <option value="ChatGPT or AI assistant">ChatGPT or another AI assistant</option>
           <option value="Psychology Today">Psychology Today</option>
+          <option value="Zencare">Zencare</option>
+          <option value="GoodTherapy">GoodTherapy</option>
+          <option value="TherapyDen">TherapyDen</option>
           <option value="ICEEFT Directory">ICEEFT therapist directory</option>
           <option value="LinkedIn">LinkedIn</option>
           <option value="Referral from therapist">Referral from a therapist</option>
           <option value="Friend or family">Friend or family recommendation</option>
           <option value="Social media">Social media</option>
-          <option value="ChatGPT or AI assistant">ChatGPT or another AI assistant</option>
           <option value="Other">Other</option>
         </select>
       </div>
@@ -655,12 +641,12 @@
     // Validate
     const v1 = validateField('fullName', 'fullNameError', v => v.trim().length > 0);
     const v3 = validateField('email', 'emailError', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-    const v4 = validateField('service', 'serviceError', v => v.length > 0);
+    const v2 = validateField('phone', 'phoneError', v => v.replace(/\D/g,'').length >= 7);
     const v5 = validateField('location', 'locationError', v => true);
     const v6 = validateField('message', 'messageError', v => v.trim().length > 0);
 
     const banner = document.getElementById('errorBanner');
-    if (!v1 || !v3 || !v4 || !v5 || !v6) {
+    if (!v1 || !v2 || !v3 || !v5 || !v6) {
       banner.classList.add('visible');
       return;
     }
@@ -671,7 +657,6 @@
       name: document.getElementById('fullName').value.trim(),
       email: document.getElementById('email').value.trim(),
       phone: document.getElementById('phone').value.trim(),
-      service: document.getElementById('service').value,
       location: document.getElementById('location').value,
       message: document.getElementById('message').value.trim(),
       heardAbout: document.getElementById('heardAbout').value,
@@ -687,12 +672,11 @@
       body: JSON.stringify({
         name: data.name,
         email: data.email,
-        phone: data.phone || 'Not provided',
-        service: data.service,
-        location: data.location,
+        phone: data.phone,
+        location: data.location || 'Not specified',
         message: data.message,
         heardAbout: data.heardAbout || 'Not specified',
-        _subject: `New consultation request from ${data.name} — ${data.service}`,
+        _subject: `New consultation request from ${data.name}`,
         _replyto: data.email,
       })
     })
@@ -1012,6 +996,7 @@
 .hm-form{display:flex;flex-direction:column;gap:0.6rem;}
 .hm-form input{width:100%;box-sizing:border-box;padding:0.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--text,#2d2d2a);background:#fff;border:1px solid var(--border,#e5e0d8);border-radius:10px;outline:none;transition:border-color 0.2s;}
 .hm-form input:focus{border-color:var(--sage,#7a9b8b);}
+.hm-form select{width:100%;box-sizing:border-box;padding:0.8rem 0.7rem;font-family:'DM Sans',sans-serif;font-size:16px;color:var(--text,#2d2d2a);background:#fff;border:1px solid var(--border,#e5e0d8);border-radius:10px;}
 .hm-submit{background:var(--sage-dark,#3d5c50);color:#fff;border:none;border-radius:100px;padding:0.85rem 1.5rem;font-family:'DM Sans',sans-serif;font-size:0.98rem;font-weight:500;cursor:pointer;margin-top:0.2rem;transition:background 0.2s;}
 .hm-submit:hover{background:var(--sage,#7a9b8b);}
 .hm-submit:disabled{opacity:0.7;cursor:default;}
@@ -1032,6 +1017,21 @@
       <input type="hidden" name="source" value="handout-lead-magnet">
       <input type="text" name="name" placeholder="First name" autocomplete="given-name" required>
       <input type="email" name="email" placeholder="Email address" autocomplete="email" required>
+      <select id="hm-heard" name="heardAbout" aria-label="How did you hear about me? (optional)">
+        <option value="" disabled selected>How did you hear about me?</option>
+        <option value="Google Search">Google search</option>
+        <option value="ChatGPT or AI assistant">ChatGPT or another AI assistant</option>
+        <option value="Psychology Today">Psychology Today</option>
+        <option value="Zencare">Zencare</option>
+        <option value="GoodTherapy">GoodTherapy</option>
+        <option value="TherapyDen">TherapyDen</option>
+        <option value="ICEEFT Directory">ICEEFT therapist directory</option>
+        <option value="LinkedIn">LinkedIn</option>
+        <option value="Referral from therapist">Referral from a therapist</option>
+        <option value="Friend or family">Friend or family recommendation</option>
+        <option value="Social media">Social media</option>
+        <option value="Other">Other</option>
+      </select>
       <button type="submit" class="hm-submit">Download the guide &darr;</button>
     </form>
     <p class="hm-done" hidden>Thank you. Your download is starting.</p>

@@ -102,6 +102,7 @@
   label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--text); margin-bottom: 0.45rem; }
   label span { color: var(--warm); margin-left: 2px; }
   input, textarea { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.93rem; color: var(--text); background: #fff; outline: none; appearance: none; }
+  select { width:100%; padding:0.8rem 1rem; border:1px solid var(--border); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.93rem; color:var(--text); background:#fff; }
   textarea { resize: vertical; min-height: 90px; }
   input:focus, textarea:focus { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(122,158,142,0.15); }
   input::placeholder, textarea::placeholder { color: #bbb; }
@@ -314,17 +315,10 @@
       <input type="hidden" name="source" value="google-ads">
       <input type="hidden" name="gclid" id="gclid" value="">
 
-      <div class="form-row">
-        <div class="form-group">
-          <label for="firstName">First name <span>*</span></label>
-          <input type="text" id="firstName" name="firstName" placeholder="Your first name" autocomplete="given-name" />
-          <p class="field-error" id="firstNameError">Please enter your first name.</p>
-        </div>
-        <div class="form-group">
-          <label for="lastName">Last name <span>*</span></label>
-          <input type="text" id="lastName" name="lastName" placeholder="Your last name" autocomplete="family-name" />
-          <p class="field-error" id="lastNameError">Please enter your last name.</p>
-        </div>
+      <div class="form-group">
+        <label for="fullName">Your name <span>*</span></label>
+        <input type="text" id="fullName" name="fullName" placeholder="First and last name" autocomplete="name" />
+        <p class="field-error" id="fullNameError">Please enter your name.</p>
       </div>
 
       <div class="form-group">
@@ -334,13 +328,44 @@
       </div>
 
       <div class="form-group">
-        <label for="phone">Phone number <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+        <label for="phone">Phone number <span>*</span></label>
         <input type="tel" id="phone" name="phone" placeholder="+1 (000) 000-0000" autocomplete="tel" />
+        <p class="field-error" id="phoneError">Please enter a phone number.</p>
       </div>
 
       <div class="form-group">
-        <label for="message">Anything you'd like me to know? <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+        <label for="location">Where are you located? <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+        <select id="location" name="location">
+          <option value="" disabled selected>Select your location</option>
+          <option value="Tennessee, USA">Tennessee, USA</option>
+          <option value="Malaysia">Malaysia</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Tell me a little about what's going on <span>*</span></label>
         <textarea id="message" name="message" placeholder="A sentence or two about what's going on is plenty."></textarea>
+        <p class="field-error" id="messageError">Please share a little about what's going on.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="heardAbout">How did you hear about me? <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+        <select id="heardAbout" name="heardAbout">
+          <option value="" disabled selected>Select one</option>
+          <option value="Google Search">Google search</option>
+          <option value="ChatGPT or AI assistant">ChatGPT or another AI assistant</option>
+          <option value="Psychology Today">Psychology Today</option>
+          <option value="Zencare">Zencare</option>
+          <option value="GoodTherapy">GoodTherapy</option>
+          <option value="TherapyDen">TherapyDen</option>
+          <option value="ICEEFT Directory">ICEEFT therapist directory</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Referral from therapist">Referral from a therapist</option>
+          <option value="Friend or family">Friend or family recommendation</option>
+          <option value="Social media">Social media</option>
+          <option value="Other">Other</option>
+        </select>
       </div>
 
       <button class="submit-btn" id="submitBtn" type="submit">Send, I'll respond within one business day</button>
@@ -429,10 +454,11 @@
 
   function handleSubmit(event) {
     event.preventDefault();
-    const v1 = validateField('firstName', 'firstNameError', v => v.trim().length > 0);
-    const v2 = validateField('lastName', 'lastNameError', v => v.trim().length > 0);
+    const v1 = validateField('fullName', 'fullNameError', v => v.trim().length > 0);
     const v3 = validateField('email', 'emailError', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-    if (!v1 || !v2 || !v3) return;
+    const v2 = validateField('phone', 'phoneError', v => v.replace(/\D/g,'').length >= 7);
+    const v4 = validateField('message', 'messageError', v => v.trim().length > 0);
+    if (!v1 || !v2 || !v3 || !v4) return;
 
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;
@@ -442,14 +468,16 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        name: document.getElementById('firstName').value.trim() + ' ' + document.getElementById('lastName').value.trim(),
+        name: document.getElementById('fullName').value.trim(),
         email: document.getElementById('email').value.trim(),
-        phone: document.getElementById('phone').value.trim() || 'Not provided',
+        phone: document.getElementById('phone').value.trim(),
         message: document.getElementById('message').value.trim() || 'Not provided',
         service: 'Couples Therapy (EFT Starter)',
         source: 'google-ads',
         gclid: document.getElementById('gclid').value || 'none',
-        _subject: 'New EFT Starter lead (Google Ads) — ' + document.getElementById('firstName').value.trim()
+        location: document.getElementById('location').value || 'Not specified',
+        heardAbout: document.getElementById('heardAbout').value || 'Not specified',
+        _subject: 'New EFT Starter lead (Google Ads) — ' + document.getElementById('fullName').value.trim()
       })
     })
     .then(res => {

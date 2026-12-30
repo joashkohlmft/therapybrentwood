@@ -664,22 +664,49 @@
     <h2 class="iq-title">Start with a free consultation</h2>
     <p class="iq-intro">Tell me a little about your situation and what you are hoping for. I read every inquiry personally and reply within one business day to set up a complimentary Zoom consultation. This is the first step, not a commitment to book.</p>
 
-    <div class="iq-error" id="iqError">Please add your name, a valid email, and a short note about what's bringing you in.</div>
+    <div class="iq-error" id="iqError">Please add your name, a valid email, a phone number, and a short note about what's bringing you in.</div>
 
     <form id="intensiveForm" novalidate onsubmit="handleIntensiveSubmit(event)">
       <div class="iq-group"><label for="iqName">Your name <span>*</span></label><input type="text" id="iqName" name="iqName" placeholder="First and last name" autocomplete="name"></div>
       <input type="hidden" id="iqSource" value="Brentwood page">
       <div class="iq-row">
-        <div class="iq-group"><label for="iqEmail">Email <span>*</span></label><input type="email" id="iqEmail" name="iqEmail" autocomplete="email"></div>
-        <div class="iq-group"><label for="iqPhone">Phone</label><input type="tel" id="iqPhone" name="iqPhone" autocomplete="tel"></div>
+        <div class="iq-group"><label for="iqEmail">Email address <span>*</span></label><input type="email" id="iqEmail" name="iqEmail" placeholder="you@email.com" autocomplete="email"></div>
+        <div class="iq-group"><label for="iqPhone">Phone number <span>*</span></label><input type="tel" id="iqPhone" name="iqPhone" placeholder="+1 (000) 000-0000" autocomplete="tel"></div>
+      </div>
+      <div class="iq-group">
+        <label for="location">Where are you located? <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+        <select id="location" name="location">
+          <option value="" disabled selected>Select your location</option>
+          <option value="Tennessee, USA">Tennessee, USA</option>
+          <option value="Malaysia">Malaysia</option>
+          <option value="Other">Other</option>
+        </select>
       </div>
       <div class="iq-row">
         <div class="iq-group"><label for="iqFormat">Preferred length</label><select id="iqFormat" name="iqFormat"><option value="Not sure yet">Not sure yet</option><option>Two-day</option><option>Three-day</option><option>Four-day</option></select></div>
         <div class="iq-group"><label for="iqDelivery">Format</label><select id="iqDelivery" name="iqDelivery"><option value="Not sure yet">Not sure yet</option><option>By video (telehealth)</option><option>In person, Brentwood</option><option>In person, Nashville</option></select></div>
       </div>
       <div class="iq-group"><label for="iqTimeframe">Timeframe</label><select id="iqTimeframe" name="iqTimeframe"><option value="Just exploring">Just exploring for now</option><option>Within the next month</option><option>In the next one to three months</option></select></div>
-      <div class="iq-group"><label for="iqMessage">What is bringing you in? <span>*</span></label><textarea id="iqMessage" name="iqMessage" placeholder="Share as much or as little as you are comfortable with."></textarea></div>
-      <button type="submit" class="iq-btn" id="iqBtn">Send &mdash; I'll respond within one business day</button>
+      <div class="iq-group"><label for="iqMessage">Tell me a little about what's going on <span>*</span></label><textarea id="iqMessage" name="iqMessage" placeholder="Share as much or as little as you are comfortable with."></textarea></div>
+      <div class="iq-group">
+        <label for="heardAbout">How did you hear about me? <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+        <select id="heardAbout" name="heardAbout">
+          <option value="" disabled selected>Select one</option>
+          <option value="Google Search">Google search</option>
+          <option value="ChatGPT or AI assistant">ChatGPT or another AI assistant</option>
+          <option value="Psychology Today">Psychology Today</option>
+          <option value="Zencare">Zencare</option>
+          <option value="GoodTherapy">GoodTherapy</option>
+          <option value="TherapyDen">TherapyDen</option>
+          <option value="ICEEFT Directory">ICEEFT therapist directory</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Referral from therapist">Referral from a therapist</option>
+          <option value="Friend or family">Friend or family recommendation</option>
+          <option value="Social media">Social media</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <button type="submit" class="iq-btn" id="iqBtn">Send, I'll respond within one business day</button>
       <p class="iq-note">Strictly confidential. Submitting this does not book or charge anything.</p>
     </form>
 
@@ -701,7 +728,8 @@
     var message = document.getElementById('iqMessage').value.trim();
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     var err = document.getElementById('iqError');
-    if(!name || !emailOk || !message){ err.classList.add('visible'); return; }
+    var phoneOk = document.getElementById('iqPhone').value.replace(/\D/g,'').length >= 7;
+    if(!name || !emailOk || !phoneOk || !message){ err.classList.add('visible'); return; }
     err.classList.remove('visible');
     var source = document.getElementById('iqSource').value;
     var btn = document.getElementById('iqBtn');
@@ -712,11 +740,13 @@
       body: JSON.stringify({
         name: name,
         email: email,
-        phone: document.getElementById('iqPhone').value.trim() || 'Not provided',
+        phone: document.getElementById('iqPhone').value.trim(),
         preferredLength: document.getElementById('iqFormat').value,
         format: document.getElementById('iqDelivery').value,
         timeframe: document.getElementById('iqTimeframe').value,
         message: message,
+        location: document.getElementById('location').value || 'Not specified',
+        heardAbout: document.getElementById('heardAbout').value || 'Not specified',
         source: source,
         _subject: 'New intensive inquiry (' + source + ') from ' + name,
         _replyto: email
@@ -727,7 +757,7 @@
         document.getElementById('iqSuccess').classList.add('visible');
       } else { throw new Error('fail'); }
     }).catch(function(){
-      btn.disabled=false; btn.innerHTML="Send &mdash; I'll respond within one business day";
+      btn.disabled=false; btn.innerHTML="Send, I'll respond within one business day";
       alert('Something went wrong. Please try again, or email me directly at joash@therapybrentwood.com');
     });
   };
@@ -1179,6 +1209,7 @@
 .hm-form{display:flex;flex-direction:column;gap:0.6rem;}
 .hm-form input{width:100%;box-sizing:border-box;padding:0.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--text,#2d2d2a);background:#fff;border:1px solid var(--border,#e5e0d8);border-radius:10px;outline:none;transition:border-color 0.2s;}
 .hm-form input:focus{border-color:var(--sage,#7a9b8b);}
+.hm-form select{width:100%;box-sizing:border-box;padding:0.8rem 0.7rem;font-family:'DM Sans',sans-serif;font-size:16px;color:var(--text,#2d2d2a);background:#fff;border:1px solid var(--border,#e5e0d8);border-radius:10px;}
 .hm-submit{background:var(--sage-dark,#3d5c50);color:#fff;border:none;border-radius:100px;padding:0.85rem 1.5rem;font-family:'DM Sans',sans-serif;font-size:0.98rem;font-weight:500;cursor:pointer;margin-top:0.2rem;transition:background 0.2s;}
 .hm-submit:hover{background:var(--sage,#7a9b8b);}
 .hm-submit:disabled{opacity:0.7;cursor:default;}
@@ -1199,6 +1230,21 @@
       <input type="hidden" name="source" value="handout-lead-magnet">
       <input type="text" name="name" placeholder="First name" autocomplete="given-name" required>
       <input type="email" name="email" placeholder="Email address" autocomplete="email" required>
+      <select id="hm-heard" name="heardAbout" aria-label="How did you hear about me? (optional)">
+        <option value="" disabled selected>How did you hear about me?</option>
+        <option value="Google Search">Google search</option>
+        <option value="ChatGPT or AI assistant">ChatGPT or another AI assistant</option>
+        <option value="Psychology Today">Psychology Today</option>
+        <option value="Zencare">Zencare</option>
+        <option value="GoodTherapy">GoodTherapy</option>
+        <option value="TherapyDen">TherapyDen</option>
+        <option value="ICEEFT Directory">ICEEFT therapist directory</option>
+        <option value="LinkedIn">LinkedIn</option>
+        <option value="Referral from therapist">Referral from a therapist</option>
+        <option value="Friend or family">Friend or family recommendation</option>
+        <option value="Social media">Social media</option>
+        <option value="Other">Other</option>
+      </select>
       <button type="submit" class="hm-submit">Download the guide &darr;</button>
     </form>
     <p class="hm-done" hidden>Thank you. Your download is starting.</p>
