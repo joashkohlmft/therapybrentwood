@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="600" height="746" viewBox="0 0 600 746" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How we repair the injury together, in eight steps. One, the hurt partner describes what happened and how it felt. Two, the partner who had the affair may minimize or defend. Three, the hurt partner says what it meant. Four, the other partner takes in why it mattered. Five, the hurt partner shares grief and fear. Six, the other partner takes responsibility and shows remorse. Seven, the hurt partner asks for comfort. Eight, the other partner responds with care and together they make a new story." style="width:100%;height:auto;display:block;font-family:'DM Sans',sans-serif;">
+<rect x="0.5" y="0.5" width="599" height="745" rx="14" fill="#faf8f4" stroke="#e2ddd6"/>
+<text x="300" y="46" text-anchor="middle" font-size="28" fill="#3d5c50" font-family="'Cormorant Garamond',serif" font-weight="600">How We Repair the Injury Together</text>
+<text x="300" y="72" text-anchor="middle" font-size="14" fill="#7d776f" font-style="italic">We begin once the affair has ended and the fighting has calmed</text>
+<circle cx="150" cy="98" r="7" fill="#a8863f"/><text x="164" y="103" text-anchor="start" font-size="13" fill="#5a544c" >Hurt partner</text>
+<circle cx="290" cy="98" r="7" fill="#3d5c50"/><text x="304" y="103" text-anchor="start" font-size="13" fill="#5a544c" >Partner who had the affair</text>
+
+<line x1="58" y1="154" x2="58" y2="644" stroke="#d8cfbf" stroke-width="4" stroke-linecap="round"/>
+<rect x="92" y="124" width="448" height="60" rx="12" fill="#f4efe6"/>
+<circle cx="58" cy="154" r="17" fill="#a8863f"/>
+<text x="58" y="160" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">1</text>
+<text x="112" y="161" text-anchor="start" font-size="19" fill="#6f5b39" font-family="'Cormorant Garamond',serif" font-weight="600">Describes what happened and how it felt</text>
+<rect x="120" y="194" width="448" height="60" rx="12" fill="#eaf2ee"/>
+<circle cx="58" cy="224" r="17" fill="#3d5c50"/>
+<text x="58" y="230" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">2</text>
+<text x="140" y="221" text-anchor="start" font-size="19" fill="#3d5c50" font-family="'Cormorant Garamond',serif" font-weight="600">May minimize or defend</text>
+<text x="140" y="241" text-anchor="start" font-size="13" fill="#5a544c" >We expect this, and slow it down.</text>
+<rect x="92" y="264" width="448" height="60" rx="12" fill="#f4efe6"/>
+<circle cx="58" cy="294" r="17" fill="#a8863f"/>
+<text x="58" y="300" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">3</text>
+<text x="112" y="291" text-anchor="start" font-size="19" fill="#6f5b39" font-family="'Cormorant Garamond',serif" font-weight="600">Says what it meant</text>
+<text x="112" y="311" text-anchor="start" font-size="13" fill="#5a544c" >“I couldn’t count on you.”</text>
+<rect x="120" y="334" width="448" height="60" rx="12" fill="#eaf2ee"/>
+<circle cx="58" cy="364" r="17" fill="#3d5c50"/>
+<text x="58" y="370" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">4</text>
+<text x="140" y="371" text-anchor="start" font-size="19" fill="#3d5c50" font-family="'Cormorant Garamond',serif" font-weight="600">Takes in why it mattered so much</text>
+<rect x="92" y="404" width="448" height="60" rx="12" fill="#f4efe6"/>
+<circle cx="58" cy="434" r="17" fill="#a8863f"/>
+<text x="58" y="440" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">5</text>
+<text x="112" y="441" text-anchor="start" font-size="19" fill="#6f5b39" font-family="'Cormorant Garamond',serif" font-weight="600">Shares the grief and fear underneath</text>
+<rect x="120" y="474" width="448" height="60" rx="12" fill="#eaf2ee"/>
+<circle cx="58" cy="504" r="17" fill="#3d5c50"/>
+<text x="58" y="510" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">6</text>
+<text x="140" y="511" text-anchor="start" font-size="19" fill="#3d5c50" font-family="'Cormorant Garamond',serif" font-weight="600">Takes responsibility and shows remorse</text>
+<rect x="92" y="544" width="448" height="60" rx="12" fill="#f4efe6"/>
+<circle cx="58" cy="574" r="17" fill="#a8863f"/>
+<text x="58" y="580" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">7</text>
+<text x="112" y="581" text-anchor="start" font-size="19" fill="#6f5b39" font-family="'Cormorant Garamond',serif" font-weight="600">Asks for the comfort they need</text>
+<rect x="120" y="614" width="448" height="60" rx="12" fill="#eaf2ee"/>
+<circle cx="58" cy="644" r="17" fill="#3d5c50"/>
+<text x="58" y="650" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">8</text>
+<text x="140" y="641" text-anchor="start" font-size="19" fill="#3d5c50" font-family="'Cormorant Garamond',serif" font-weight="600">Responds with care</text>
+<text x="140" y="661" text-anchor="start" font-size="13" fill="#5a544c" >Together you make a new story.</text>
+<text x="300" y="702" text-anchor="middle" font-size="13" fill="#7d776f" font-style="italic">You may return to a step more than once.</text>
+<text x="568" y="730" text-anchor="end" font-size="11" fill="#9a9490" >© Joash Koh, LMFT</text>
+</svg>
