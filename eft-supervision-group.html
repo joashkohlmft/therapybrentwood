@@ -606,6 +606,7 @@
       if (res.ok) {
         document.getElementById('supForm').style.display = 'none';
         document.getElementById('successMessage').classList.add('visible');
+        if (typeof gtag === 'function') { gtag('event', 'supervision_inquiry', { form_name: 'supervision' }); }
       } else {
         throw new Error('Form submission failed');
       }

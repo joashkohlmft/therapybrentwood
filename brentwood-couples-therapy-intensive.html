@@ -755,6 +755,7 @@
       if(res.ok){
         document.getElementById('intensiveForm').style.display='none';
         document.getElementById('iqSuccess').classList.add('visible');
+        if (typeof gtag === 'function') { gtag('event', 'generate_lead', { form_name: 'intensive_brentwood_page' }); }
       } else { throw new Error('fail'); }
     }).catch(function(){
       btn.disabled=false; btn.innerHTML="Send, I'll respond within one business day";

@@ -1081,6 +1081,7 @@ nav { background: rgba(250,248,244,0.92); }
       if (res.ok) {
         document.getElementById('heroContactForm').style.display = 'none';
         document.getElementById('hcSuccess').classList.add('visible');
+        if (typeof gtag === 'function') { gtag('event', 'generate_lead', { form_name: 'home' }); }
         if (typeof gtag === 'function') {
           gtag('event', 'conversion', { 'send_to': 'AW-834613041/HWaoCIT6ss8cELHe_I0D' });
           gtag('event', 'conversion', { 'send_to': 'AW-18585558566/isnJCNiu2b0dEKa8pJ5F', 'value': 1.0, 'currency': 'USD' });

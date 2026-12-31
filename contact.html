@@ -684,6 +684,7 @@
       if (res.ok) {
         document.getElementById('contactForm').style.display = 'none';
         document.getElementById('successMessage').classList.add('visible');
+        if (typeof gtag === 'function') { gtag('event', 'generate_lead', { form_name: 'contact' }); }
         // ── GOOGLE ADS CONVERSION (fires only on successful submit) ──
         // Google Ads conversion (Contact) AW-834613041 configured.
         if (typeof gtag === 'function') {
